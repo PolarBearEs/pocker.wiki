@@ -29,3 +29,29 @@ pocker compose pull --max-parallel-images 4
 Compose file discovery follows the usual default names and supports repeated
 `-f/--file` flags. Image discovery supports service `image`, `.env`
 interpolation, `include`, and `extends`.
+
+## Profiles
+
+Enable optional Compose services with `--profile`. Repeat the flag to enable
+multiple profiles:
+
+```bash
+pocker compose --profile tools --profile debug pull
+```
+
+When no profile flag is given, pocker reads the comma-separated
+`COMPOSE_PROFILES` value from the process environment or the Compose project's
+`.env` file. The process environment takes precedence. Use `*` to enable every
+profile:
+
+```bash
+COMPOSE_PROFILES='*' pocker compose config --images
+```
+
+Naming a service explicitly includes that service even when its profile is not
+otherwise active:
+
+```bash
+pocker compose config --images optional-service
+pocker compose pull optional-service
+```
